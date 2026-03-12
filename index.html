@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mayusha Doddapaneni — ERP Consultant</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1f3d;
+    --navy-mid: #1a3260;
+    --blue: #2451a3;
+    --blue-light: #3a6cc9;
+    --gold: #c9a84c;
+    --gold-light: #e2c47a;
+    --cream: #f7f3ee;
+    --cream-dark: #ede7dc;
+    --text: #1a1a2e;
+    --text-muted: #5a5a7a;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(15, 31, 61, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 75% 50%, rgba(36, 81, 163, 0.35) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 20% 80%, rgba(201, 168, 76, 0.12) 0%, transparent 60%);
+  }
+
+  /* decorative grid lines */
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-text {
+    padding: 8rem 4rem 6rem 5rem;
+    position: relative; z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 28px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 4.8rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 0.3rem;
+  }
+  .hero-name span { color: var(--gold-light); }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 1.8vw, 1.35rem);
+    color: rgba(255,255,255,0.55);
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 2rem;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.75;
+    max-width: 480px;
+    margin-bottom: 2.8rem;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    padding: 0.85rem 2rem;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-secondary {
+    padding: 0.85rem 2rem;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.8);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold-light); transform: translateY(-2px); }
+
+  /* hero right — stat panel */
+  .hero-stats {
+    padding: 8rem 5rem 6rem 2rem;
+    position: relative; z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-left: 3px solid var(--gold);
+    padding: 1.4rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    transition: background 0.2s;
+  }
+  .stat-card:hover { background: rgba(255,255,255,0.07); }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+    min-width: 80px;
+  }
+  .stat-label {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+  .stat-label strong { display: block; color: rgba(255,255,255,0.9); font-weight: 500; font-size: 0.92rem; }
+
+  /* scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    z-index: 2;
+  }
+  .scroll-hint span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(201,168,76,0.6), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 0; }
+
+  .container { max-width: 1160px; margin: 0 auto; padding: 0 2rem; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 0.8rem;
+    margin-bottom: 0.8rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1; max-width: 60px; height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    margin-top: 3.5rem;
+  }
+  .about-text p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.85;
+    margin-bottom: 1.2rem;
+    font-weight: 300;
+  }
+  .about-text p strong { color: var(--navy); font-weight: 500; }
+
+  .about-details { display: flex; flex-direction: column; gap: 0; }
+  .detail-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--cream-dark);
+    align-items: baseline;
+  }
+  .detail-key {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .detail-val {
+    font-size: 0.92rem;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--cream); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .skill-card {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    padding: 2rem;
+    position: relative;
+    transition: transform 0.25s, box-shadow 0.25s;
+    overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--navy), var(--blue-light));
+  }
+  .skill-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(15,31,61,0.1); }
+
+  .skill-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+  .skill-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.3rem 0.7rem;
+    background: var(--cream);
+    color: var(--navy-mid);
+    letter-spacing: 0.05em;
+    border: 1px solid var(--cream-dark);
+  }
+  .tag.highlight {
+    background: var(--navy);
+    color: var(--gold-light);
+    border-color: var(--navy);
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--navy); }
+  #experience .section-title { color: var(--white); }
+  #experience .section-label { color: var(--gold); }
+
+  .timeline { margin-top: 3.5rem; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 180px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.1));
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 0 3rem;
+    margin-bottom: 3.5rem;
+    position: relative;
+  }
+  .exp-item::after {
+    content: '';
+    position: absolute;
+    left: 173px; top: 8px;
+    width: 14px; height: 14px;
+    background: var(--gold);
+    border: 3px solid var(--navy);
+    border-radius: 50%;
+  }
+
+  .exp-date {
+    text-align: right;
+    padding-top: 0.15rem;
+  }
+  .exp-date .year {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--gold-light);
+    font-weight: 700;
+    display: block;
+  }
+  .exp-date .period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.08em;
+  }
+
+  .exp-content { padding-left: 1rem; }
+  .exp-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--white);
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+  .exp-company {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+  .exp-bullets li {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.68);
+    line-height: 1.65;
+    padding-left: 1.2rem;
+    position: relative;
+    font-weight: 300;
+  }
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--gold);
+    font-size: 0.75rem;
+  }
+  .exp-bullets li strong { color: rgba(255,255,255,0.9); font-weight: 500; }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--cream); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3.5rem;
+    max-width: 1100px;
+  }
+
+  .project-card {
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    padding: 2rem 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .project-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(15,31,61,0.12); }
+  .project-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--blue-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .project-card:hover::after { transform: scaleX(1); }
+
+  .project-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--cream-dark);
+    line-height: 1;
+    margin-bottom: 0.8rem;
+  }
+  .project-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--navy);
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    line-height: 1.4;
+  }
+  .project-card p {
+    font-size: 0.87rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 1.2rem;
+  }
+  .project-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .chip {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    padding: 0.25rem 0.6rem;
+    background: var(--navy);
+    color: var(--gold-light);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--white); }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+
+  .edu-card {
+    border: 1px solid var(--cream-dark);
+    padding: 2.2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .edu-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, var(--gold), var(--blue));
+  }
+
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--navy);
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .edu-school {
+    font-size: 0.88rem;
+    color: var(--blue);
+    margin-bottom: 0.2rem;
+    font-weight: 500;
+  }
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .cert-section { margin-top: 3rem; }
+  .cert-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--navy);
+    margin-bottom: 1.2rem;
+  }
+  .cert-list { display: flex; flex-direction: column; gap: 0.8rem; }
+  .cert-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+  }
+  .cert-dot {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .cert-name { font-size: 0.9rem; color: var(--text); font-weight: 500; }
+  .cert-status {
+    margin-left: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.6rem;
+  }
+  .cert-status.active { background: var(--navy); color: var(--gold-light); }
+  .cert-status.progress { background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid var(--gold); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--navy); }
+  #contact .section-title { color: var(--white); }
+  #contact .section-label { color: var(--gold); }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    max-width: 600px;
+    gap: 5rem;
+    margin-top: 3.5rem;
+  }
+
+  .contact-text p {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    text-decoration: none;
+    padding: 1rem 1.5rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-link:hover { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+  .contact-link-icon {
+    width: 36px; height: 36px;
+    background: rgba(201,168,76,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .contact-link-text { font-size: 0.9rem; color: rgba(255,255,255,0.8); font-weight: 300; }
+  .contact-link-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.1rem;
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+  .form-group input, .form-group textarea {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white);
+    padding: 0.8rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+  .form-submit {
+    padding: 0.9rem 2rem;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-weight: 500;
+    align-self: flex-start;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #090f1e;
+    padding: 2rem 0;
+    text-align: center;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { gap: 1.5rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-stats { display: none; }
+    .hero-text { padding: 8rem 2rem 5rem; }
+    .about-grid, .edu-grid, .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .skills-grid, .projects-grid { grid-template-columns: 1fr 1fr; }
+    .timeline::before { left: 0; }
+    .exp-item { grid-template-columns: 1fr; }
+    .exp-date { text-align: left; }
+    .exp-item::after { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MD.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-tag">Business Central ERP Specialist</div>
+    <h1 class="hero-name">Mayusha<br><span>Doddapaneni</span></h1>
+    <p class="hero-title">ERP Systems Administrator &amp; Consultant</p>
+    <p class="hero-desc">
+      Configuring, deploying, and administering Microsoft Dynamics 365 Business Central across manufacturing environments — 4+ years of experience spanning user management, third-party integrations, custom reporting, and end-to-end ERP system support.
+    </p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn-primary">View Experience</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-num">4+</div>
+      <div class="stat-label"><strong>Years of Experience</strong>Microsoft Dynamics 365 &amp; Navision ERP</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">15+</div>
+      <div class="stat-label"><strong>Custom Reports Built</strong>SQL Server, Jet Reports &amp; Power BI</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">200+</div>
+      <div class="stat-label"><strong>End-Users Trained</strong>Across manufacturing &amp; distribution sites</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">99.5%</div>
+      <div class="stat-label"><strong>System Uptime SLA</strong>Multi-tiered BC application support</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">3</div>
+      <div class="stat-label"><strong>ERP Migrations</strong>NAV 2018 → Business Central SaaS</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">ERP Administrator with a<br>Manufacturing Focus</h2>
+    <div class="about-grid fade-in">
+      <div class="about-text">
+        <p>I'm a <strong>detail-oriented ERP Systems Administrator and Consultant</strong> with 4+ years of hands-on experience implementing, configuring, and supporting Microsoft Dynamics 365 Business Central (Navision) across manufacturing and pharmaceutical environments.</p>
+        <p>My work spans the full ERP lifecycle — from initial deployment and user management to <strong>third-party integrations</strong> (EDI, shipping, scanning, banking), custom SQL and Jet reporting, and ongoing multi-tiered application support.</p>
+        <p>I thrive in environments where I can partner directly with controllers, production managers, and end-users to translate complex business requirements into scalable, secure ERP configurations that genuinely move the needle on operational efficiency.</p>
+        <p>Currently based in <strong>Madison, WI</strong>, holding an M.S. in Information Technology Management from the University of Wisconsin–Milwaukee.</p>
+      </div>
+      <div class="about-details">
+        <div class="detail-row"><span class="detail-key">Location</span><span class="detail-val">Madison, WI</span></div>
+        <div class="detail-row"><span class="detail-key">Email</span><span class="detail-val">mayusha1100@gmail.com</span></div>
+        <div class="detail-row"><span class="detail-key">Phone</span><span class="detail-val">(414) 882-9933</span></div>
+        <div class="detail-row"><span class="detail-key">ERP Platform</span><span class="detail-val">Dynamics 365 Business Central</span></div>
+        <div class="detail-row"><span class="detail-key">Reporting</span><span class="detail-val">MS SQL, Jet Reports, Power BI</span></div>
+        <div class="detail-row"><span class="detail-key">Integrations</span><span class="detail-val">EDI, Shipping, Scanning, Banking</span></div>
+        <div class="detail-row"><span class="detail-key">Industry</span><span class="detail-val">Manufacturing &amp; Pharma</span></div>
+        <div class="detail-row"><span class="detail-key">Degree</span><span class="detail-val">M.S. IT Management — UW–Milwaukee</span></div>
+        <div class="detail-row"><span class="detail-key">Cert</span><span class="detail-val">Salesforce Certified Administrator</span></div>
+        <div class="detail-row"><span class="detail-key">Status</span><span class="detail-val">Open to opportunities</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">Core Competencies</div>
+    <h2 class="section-title">Technical Skills &amp; Expertise</h2>
+    <div class="skills-grid">
+      <div class="skill-card fade-in">
+        <div class="skill-icon">⚙️</div>
+        <h3>ERP Administration</h3>
+        <div class="skill-tags">
+          <span class="tag highlight">Business Central</span>
+          <span class="tag highlight">Navision NAV</span>
+          <span class="tag">User Management</span>
+          <span class="tag">Role-Based Security</span>
+          <span class="tag">License Config</span>
+          <span class="tag">Deployment</span>
+          <span class="tag">Upgrades</span>
+          <span class="tag">Azure AD</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">📊</div>
+        <h3>Reporting &amp; BI</h3>
+        <div class="skill-tags">
+          <span class="tag highlight">MS SQL Server</span>
+          <span class="tag highlight">Jet Reports</span>
+          <span class="tag highlight">Power BI</span>
+          <span class="tag">SSRS</span>
+          <span class="tag">T-SQL</span>
+          <span class="tag">Stored Procedures</span>
+          <span class="tag">Custom Dashboards</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🔗</div>
+        <h3>Third-Party Integrations</h3>
+        <div class="skill-tags">
+          <span class="tag highlight">EDI</span>
+          <span class="tag highlight">Shipping APIs</span>
+          <span class="tag">WMS / Scanning</span>
+          <span class="tag">Banking APIs</span>
+          <span class="tag">ShipStation</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">UPS / FedEx</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🏭</div>
+        <h3>Manufacturing ERP</h3>
+        <div class="skill-tags">
+          <span class="tag highlight">Production Orders</span>
+          <span class="tag highlight">BOM</span>
+          <span class="tag highlight">MRP</span>
+          <span class="tag">Capacity Planning</span>
+          <span class="tag">Item Tracking</span>
+          <span class="tag">Lot / Serial</span>
+          <span class="tag">Demand Forecasting</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">💻</div>
+        <h3>Development</h3>
+        <div class="skill-tags">
+          <span class="tag highlight">AL Language</span>
+          <span class="tag">C/AL</span>
+          <span class="tag">T-SQL</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">Power Automate</span>
+          <span class="tag">Power Apps</span>
+          <span class="tag">SharePoint</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🤝</div>
+        <h3>Project &amp; Team</h3>
+        <div class="skill-tags">
+          <span class="tag highlight">Agile / Scrum</span>
+          <span class="tag">SDLC</span>
+          <span class="tag">Change Management</span>
+          <span class="tag">End-User Training</span>
+          <span class="tag">Requirements Gathering</span>
+          <span class="tag">Vendor Management</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">Work History</div>
+    <h2 class="section-title">Professional Experience</h2>
+    <div class="timeline">
+
+      <div class="exp-item fade-in">
+        <div class="exp-date">
+          <span class="year">2024</span>
+          <span class="period">Jan 2024 — Present</span>
+        </div>
+        <div class="exp-content">
+          <div class="exp-title">Business Central ERP Administrator &amp; Consultant</div>
+          <div class="exp-company">ISR Info Way — Madison, WI</div>
+          <ul class="exp-bullets">
+            <li>Configured and administered all core BC modules — Finance, Manufacturing, Inventory, and Purchasing — <strong>reducing configuration errors by 30%</strong> through standardized deployment procedures.</li>
+            <li>Managed end-to-end user provisioning, role-based security, and license administration for <strong>100+ users</strong> across production and administrative departments.</li>
+            <li>Developed <strong>15+ custom reports</strong> in MS SQL and Jet Reports covering financial KPIs and inventory variance, cutting manual reporting effort by 40%.</li>
+            <li>Architected third-party integrations: EDI (12 trading partners, <strong>10K+ monthly transactions</strong>), shipping APIs, WMS scanning, and automated banking reconciliation feeds.</li>
+            <li>Maintained <strong>99.5% system uptime SLA</strong> via multi-tiered application support across AL, SQL, and Azure infrastructure.</li>
+            <li>Configured manufacturing BOMs, MRP planning, and capacity scheduling — <strong>cutting production order processing time by 25%</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div class="exp-date">
+          <span class="year">2022</span>
+          <span class="period">Mar 2022 — Dec 2023</span>
+        </div>
+        <div class="exp-content">
+          <div class="exp-title">ERP Implementation Consultant</div>
+          <div class="exp-company">Deloitte — India</div>
+          <ul class="exp-bullets">
+            <li>Implemented Business Central for multiple manufacturing clients, configuring production orders, item lot tracking, demand forecasting, and MRP modules end-to-end.</li>
+            <li>Executed <strong>full NAV 2018 → BC SaaS migrations</strong> for 3 client environments with zero unplanned downtime — leading data mapping, validation, and cutover planning.</li>
+            <li>Built T-SQL stored procedures and Power BI dashboards for C-level stakeholders; administered EDI sets (850/855/810/856) with <strong>99.8% processing accuracy</strong>.</li>
+            <li>Delivered BC training programs for <strong>200+ end-users</strong>, reducing post-go-live help desk volume by 35%.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div class="exp-date">
+          <span class="year">2021</span>
+          <span class="period">Oct 2021 — Feb 2022</span>
+        </div>
+        <div class="exp-content">
+          <div class="exp-title">ERP System Support Analyst — Dynamics NAV</div>
+          <div class="exp-company">Aurobindo Pharma Ltd — India</div>
+          <ul class="exp-bullets">
+            <li>Administered Dynamics NAV in a <strong>GMP-compliant pharmaceutical manufacturing environment</strong> — managing user roles, batch jobs, and lot tracking for FDA-regulated traceability.</li>
+            <li>Generated compliance and operational reports via SSRS to support QA department audits and regulatory review cycles.</li>
+            <li>Diagnosed and resolved NAV application issues across production and inventory modules, documenting root cause analyses and configuration fixes.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label">Featured Work</div>
+    <h2 class="section-title">Key Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card fade-in">
+        <div class="project-num">01</div>
+        <h3>Business Central Manufacturing Go-Live</h3>
+        <p>Led end-to-end BC implementation for a mid-size manufacturing firm — Finance, Production, Inventory, and Purchasing — delivered on time within a 6-month timeline. Configured MRP planning, BOMs, machine centers, and capacity-constrained scheduling, reducing average production lead time by 20%.</p>
+        <div class="project-chips">
+          <span class="chip">Business Central</span>
+          <span class="chip">MRP</span>
+          <span class="chip">BOM</span>
+          <span class="chip">Manufacturing</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-num">02</div>
+        <h3>EDI &amp; Shipping Integration Architecture</h3>
+        <p>Architected and deployed EDI integration connecting Business Central with 12 trading partners, automating purchase order acknowledgment and ASN workflows — eliminating 20+ hours/week of manual data entry. Integrated ShipStation via REST API for real-time label generation and freight cost posting.</p>
+        <div class="project-chips">
+          <span class="chip">EDI</span>
+          <span class="chip">REST API</span>
+          <span class="chip">ShipStation</span>
+          <span class="chip">Automation</span>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-num">03</div>
+        <h3>NAV → Business Central Cloud Migration</h3>
+        <p>Managed full data migration and upgrade from on-premise Dynamics NAV 2018 to Dynamics 365 Business Central SaaS for 3 manufacturing clients — including data mapping, validation scripts, cutover planning, and post-go-live hypercare support with zero unplanned downtime.</p>
+        <div class="project-chips">
+          <span class="chip">Migration</span>
+          <span class="chip">NAV 2018</span>
+          <span class="chip">BC SaaS</span>
+          <span class="chip">Data Mapping</span>
+        </div>
+      </div>
+
+
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-label">Academic Background</div>
+    <h2 class="section-title">Education &amp; Certifications</h2>
+    <div class="edu-grid fade-in">
+      <div class="edu-card">
+        <div class="edu-degree">Master of Science — Information Technology Management</div>
+        <div class="edu-school">University of Wisconsin–Milwaukee, WI</div>
+        <div class="edu-year">GRADUATED DEC 2024</div>
+        <p style="font-size:0.87rem;color:var(--text-muted);line-height:1.7;font-weight:300;">Graduate studies focused on enterprise systems, database management, IT project management, and business process optimization — directly applicable to large-scale ERP environments.</p>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">Bachelor of Science — Computer Science</div>
+        <div class="edu-school">JNTU (PSCMRCET), India</div>
+        <div class="edu-year">GRADUATED JUL 2022</div>
+        <p style="font-size:0.87rem;color:var(--text-muted);line-height:1.7;font-weight:300;">Foundation in software development, database systems, algorithms, and networking — providing the technical depth that underpins ERP administration and AL development work.</p>
+      </div>
+    </div>
+    <div class="cert-section fade-in">
+      <h3>Certifications</h3>
+      <div class="cert-list">
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+          <span class="cert-name">Salesforce Certified Administrator</span>
+          <span class="cert-status active">Active</span>
+        </div>
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+          <span class="cert-name">Microsoft Dynamics 365 BC Functional Consultant — MB-800</span>
+          <span class="cert-status progress">In Progress</span>
+        </div>
+        <div class="cert-item">
+          <div class="cert-dot"></div>
+          <span class="cert-name">Microsoft Azure Fundamentals — AZ-900</span>
+          <span class="cert-status progress">In Progress</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title">Let's Connect</h2>
+    <div class="contact-layout">
+      <div class="contact-text fade-in">
+        <p>I'm open to ERP Consultant, Business Central Administrator, and ERP Systems Analyst roles — particularly in manufacturing environments. Whether you're looking to implement, migrate, or optimize a Dynamics 365 environment, let's talk.</p>
+        <div class="contact-links">
+          <a href="mailto:mayusha1100@gmail.com" class="contact-link">
+            <div class="contact-link-icon">✉</div>
+            <div class="contact-link-text">
+              <span class="contact-link-label">Email</span>
+              mayusha1100@gmail.com
+            </div>
+          </a>
+          <a href="https://linkedin.com/in/mayusha-doddapaneni" target="_blank" class="contact-link">
+            <div class="contact-link-icon">in</div>
+            <div class="contact-link-text">
+              <span class="contact-link-label">LinkedIn</span>
+              linkedin.com/in/mayusha-doddapaneni
+            </div>
+          </a>
+          <a href="tel:4148829933" class="contact-link">
+            <div class="contact-link-icon">☎</div>
+            <div class="contact-link-text">
+              <span class="contact-link-label">Phone</span>
+              (414) 882-9933
+            </div>
+          </a>
+          <a href="#" class="contact-link">
+            <div class="contact-link-icon">📍</div>
+            <div class="contact-link-text">
+              <span class="contact-link-label">Location</span>
+              Madison, WI (Open to relocation)
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Mayusha Doddapaneni — Business Central ERP Consultant &amp; Administrator — Madison, WI</p>
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold-light)' : '';
+    });
+  });
+</script>
+</body>
+</html>
